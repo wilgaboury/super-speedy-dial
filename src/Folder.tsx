@@ -19,7 +19,7 @@ import {
   makeSilentCancelable,
   move,
 } from "./utils/assorted";
-import { SettingsContext } from "./settings";
+import { SettingsContext, SortOrder } from "./settings";
 import Breadcrumb from "./Breadcrumb";
 import { Toolbar } from "./Toolbar";
 import { Sortable, createSortableItemContext, flowGridLayout } from "solid-sortable";
@@ -89,6 +89,8 @@ export const Folder: Component = () => {
     async (id) => (await browser.bookmarks.get(id))[0]
   );
 
+  const [settings] = useContext(SettingsContext);
+
   const [nodesLoaded, setNodesLoaded] = createSignal(false);
   const state = FolderState();
 
@@ -101,7 +103,21 @@ export const Folder: Component = () => {
   let currentChildrenPromise:
     | CancelablePromise<Bookmarks.BookmarkTreeNode[] | null>
     | undefined;
+
+  function sortChildren(
+    children: Bookmarks.BookmarkTreeNode[],
+    sortOrder: SortOrder
+  ) {
+    if (sortOrder == "manual") return children;
+    const sorted = [...children].sort((a, b) =>
+      a.title.toLowerCase().localeCompare(b.title.toLowerCase())
+    );
+    return sortOrder == "alpha" ? sorted : sorted.reverse();
+  }
+
   createEffect(async () => {
+    // read before await so changing the sort order reloads the folder
+    const sortOrder = settings.sortOrder;
     if (currentChildrenPromise != null) currentChildrenPromise.cancel();
     currentChildrenPromise = makeSilentCancelable(
       bookmarks.getChildren(params.id)
@@ -109,7 +125,7 @@ export const Folder: Component = () => {
     const children = await currentChildrenPromise.promise;
     if (children == null) return;
     state.setId(params.id);
-    state.merge(children);
+    state.merge(sortChildren(children, sortOrder));
 
     // set the scroll posistion after folder contents have loaded and layout height caluclated
     setScrollFromHistory();
@@ -118,7 +134,7 @@ export const Folder: Component = () => {
 
   const focusListener = async () => {
     const children = await bookmarks.getChildren(params.id);
-    state.merge(children);
+    state.merge(sortChildren(children, settings.sortOrder));
   };
   window.addEventListener("focus", focusListener);
   onCleanup(() => window.removeEventListener("focus", focusListener));
@@ -141,8 +157,6 @@ export const Folder: Component = () => {
 
   const navigate = useNavigate();
 
-  const [settings] = useContext(SettingsContext);
-
   return (
     <FolderStateContext.Provider value={state}>
       <Show when={node()}>
@@ -162,12 +176,12 @@ export const Folder: Component = () => {
           layout={flowGridLayout}
           onClick={(item, _idx, e) => openTile(navigate, item, e)}
           onMove={(_node, startIdx, endIdx) => {
-            if (isNotRoot()) {
+            if (isNotRoot() && settings.sortOrder == "manual") {
               state.move(startIdx, endIdx);
             }
           }}
           onDragEnd={(node, startIdx, endIdx) => {
-            if (isNotRoot()) {
+            if (isNotRoot() && settings.sortOrder == "manual") {
               persistBookmarkMove(node, startIdx!, endIdx!);
             }
           }}

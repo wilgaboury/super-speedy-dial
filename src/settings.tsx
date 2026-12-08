@@ -37,6 +37,8 @@ export const defaultToolbar: ToolbarState = {
   toolbarUnused: ["separator"],
 };
 
+export type SortOrder = "manual" | "alpha" | "alphaReverse";
+
 export interface Settings extends ToolbarState {
   readonly defaultFolder: string;
   readonly backgroundColor: string;
@@ -48,6 +50,7 @@ export interface Settings extends ToolbarState {
   readonly tileFont: number;
   readonly toolbarFont: number;
   readonly customCss: string;
+  readonly sortOrder: SortOrder;
 }
 
 const defaultSettings: Settings = {
@@ -61,6 +64,7 @@ const defaultSettings: Settings = {
   tileFont: 14,
   toolbarFont: 24,
   customCss: "",
+  sortOrder: "manual",
   ...defaultToolbar,
 };
 
