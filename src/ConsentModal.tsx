@@ -1,12 +1,22 @@
-import { Component, useContext } from "solid-js";
+import { Component, createSignal } from "solid-js";
 import { Modal } from "./Modal";
-import { SettingsContext } from "./settings";
 import { management, permissions } from "webextension-polyfill";
 
+const consentPermissions = { origins: ["<all_urls>"] };
+
+export const [hasConsent, setHasConsent] = createSignal<boolean>();
+
+function updateHasConsent() {
+  permissions.contains(consentPermissions).then(setHasConsent);
+}
+
+updateHasConsent();
+permissions.onAdded.addListener(updateHasConsent);
+permissions.onRemoved.addListener(updateHasConsent);
+
 const ConsentModal: Component = () => {
-  const [settings, setSettings] = useContext(SettingsContext);
   return (
-    <Modal show={!settings.consent}>
+    <Modal show={hasConsent() === false}>
       <div class="modal-content" style={{ "font-size": "20px" }}>
         Privacy Consent
       </div>
@@ -23,8 +33,8 @@ const ConsentModal: Component = () => {
         <button
           class="save"
           onClick={async () => {
-            if (await permissions.request({ origins: ["<all_urls>"] }))
-              setSettings({ consent: true });
+            if (await permissions.request(consentPermissions))
+              setHasConsent(true);
           }}
         >
           Allow

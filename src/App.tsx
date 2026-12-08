@@ -13,7 +13,7 @@ import { Sidebar, showSidebar } from "./Sidebar";
 import { SettingsContext } from "./settings";
 import { Folder } from "./Folder";
 import HelpPage from "./HelpPage";
-import ConsentModal from "./ConsentModal";
+import ConsentModal, { hasConsent } from "./ConsentModal";
 import { isModalShowing } from "./Modal";
 
 const canScroll = createMemo(() => !isModalShowing() && !showSidebar());
@@ -44,7 +44,7 @@ const App: Component = () => {
   return (
     <>
       <BackgroundWrapper class="background">
-        <Show when={settings.consent}>
+        <Show when={hasConsent()}>
           <Routes>
             <Route path="/" component={FolderRedirect} />
             <Route

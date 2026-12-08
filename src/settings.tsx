@@ -47,7 +47,6 @@ export interface Settings extends ToolbarState {
   readonly tileGap: number;
   readonly tileFont: number;
   readonly toolbarFont: number;
-  readonly consent: boolean;
   readonly customCss: string;
 }
 
@@ -61,7 +60,6 @@ const defaultSettings: Settings = {
   tileGap: 40,
   tileFont: 14,
   toolbarFont: 24,
-  consent: false,
   customCss: "",
   ...defaultToolbar,
 };
