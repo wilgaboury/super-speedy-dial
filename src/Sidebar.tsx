@@ -17,13 +17,16 @@ import {
   useContext,
 } from "solid-js";
 import BackgroundPicker from "./BackgroundPicker";
-import { SettingsContext } from "./settings";
+import { SettingsContext, SortOrder } from "./settings";
+import { createSegmented } from "./SegmentedControl";
 import Slider from "./Slider";
 import { getBookmarkPath, getBookmarkTitle } from "./utils/bookmark";
 import { applyFilter, escapeKeyFilter } from "./utils/filter";
 import { Modal } from "./Modal";
 
 const buttonIconSize = 26;
+
+const Segmented = createSegmented<SortOrder>();
 
 const SettingsSeparator: Component = () => {
   return <div style={{ "border-bottom": "solid 1px var(--text-color)" }} />;
@@ -164,6 +167,18 @@ export const Sidebar: Component = () => {
                 </button>
               </div>
               <div>{defaultPath()}</div>
+              <SettingsSeparator />
+              <div class="settings-section-name">Sort Order</div>
+              <div style={{ display: "flex", "justify-content": "center" }}>
+                <Segmented.Control
+                  choice={settings.sortOrder}
+                  onChoice={(v) => setSettings({ sortOrder: v })}
+                >
+                  <Segmented.Segment key="manual">Manual</Segmented.Segment>
+                  <Segmented.Segment key="alpha">A-Z</Segmented.Segment>
+                  <Segmented.Segment key="alphaReverse">Z-A</Segmented.Segment>
+                </Segmented.Control>
+              </div>
               <SettingsSeparator />
               <div class="settings-section-name">Customize Sizes</div>
               <Slider
