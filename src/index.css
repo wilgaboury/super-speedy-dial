@@ -636,6 +636,75 @@ input[type="file"] {
   text-align: center;
 }
 
+.customize-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 600px;
+  gap: 25px;
+  padding: 10px;
+}
+
+.customize-toolbar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: start;
+}
+
+.customize-toolbar-box {
+  background-color: var(--background);
+  border-radius: 5px;
+}
+
+.customize-toolbar-lists {
+  width: 100%;
+  display: flex;
+  gap: 25px;
+  box-sizing: border-box;
+  align-items: stretch;
+  min-height: 150px;
+}
+
+.customize-toolbar-unused-box {
+  flex-grow: 1;
+  border: 2px dashed var(--text-color);
+  border-radius: 5px;
+  width: 100%;
+}
+
+.customize-toolbar-empty {
+  width: 150px;
+  height: 50px;
+}
+
+.customize-toolbar-overflow-empty {
+  width: 100px;
+  height: 150px;
+}
+
+.customize-toolbar-item {
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.customize-toolbar-unused-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.customize-toolbar-overflow-item {
+  box-sizing: border-box;
+  display: flex;
+  gap: 10px;
+  padding: 5px;
+  border-radius: 5px;
+}
+
 .search-item {
   max-width: 100%;
   padding: 4px;
