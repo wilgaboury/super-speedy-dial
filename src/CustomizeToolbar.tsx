@@ -52,32 +52,11 @@ const CustomizeToolbar: Component<CustomizeToolbarProps> = (props) => {
       value={createSortableContextValue<ToolbarKindRef>()}
     >
       <Modal show={props.show} onClose={props.onClose}>
-        <div
-          style={{
-            display: "flex",
-            "flex-direction": "column",
-            "align-items": "center",
-            "min-width": "600px",
-            gap: "25px",
-            padding: "10px",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              "flex-direction": "column",
-              gap: "10px",
-              "align-items": "start",
-            }}
-          >
+        <div class="customize-toolbar">
+          <div class="customize-toolbar-section">
             <div>Toolbar</div>
             <div style={{ "flex-grow": "1" }}>
-              <div
-                style={{
-                  "background-color": "var(--background)",
-                  "border-radius": "5px",
-                }}
-              >
+              <div class="customize-toolbar-box">
                 <Sortable
                   context={CustomizeSortableContext}
                   each={toolbar()}
@@ -96,20 +75,17 @@ const CustomizeToolbar: Component<CustomizeToolbarProps> = (props) => {
                     setToolbar(tmp);
                   }}
                   fallback={
-                    <div
-                      class="center-content"
-                      style={{ width: "150px", height: "50px" }}
-                    >
+                    <div class="center-content customize-toolbar-empty">
                       empty
                     </div>
                   }
                 >
                   {(props) => (
                     <div
-                      class={`${props.isMouseDown() ? "selected-shadow" : ""}`}
+                      class={`customize-toolbar-item ${
+                        props.isMouseDown() ? "selected-shadow" : ""
+                      }`}
                       style={{
-                        padding: "10px",
-                        "border-radius": "5px",
                         "background-color": props.isMouseDown()
                           ? "var(--background)"
                           : "",
@@ -122,35 +98,11 @@ const CustomizeToolbar: Component<CustomizeToolbarProps> = (props) => {
               </div>
             </div>
           </div>
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              gap: "25px",
-              "box-sizing": "border-box",
-              "align-items": "stretch",
-              "min-height": "150px",
-            }}
-          >
+          <div class="customize-toolbar-lists">
             <div style={{ "flex-grow": "1" }}>
-              <div
-                style={{
-                  display: "flex",
-                  "flex-direction": "column",
-                  gap: "10px",
-                  "align-items": "start",
-                  height: "100%",
-                }}
-              >
+              <div class="customize-toolbar-section" style={{ height: "100%" }}>
                 <div>Unused Items</div>
-                <div
-                  style={{
-                    "flex-grow": "1",
-                    border: "2px dashed var(--text-color)",
-                    "border-radius": "5px",
-                    width: "100%",
-                  }}
-                >
+                <div class="customize-toolbar-unused-box">
                   <Sortable
                     context={CustomizeSortableContext}
                     each={toolbarUnused()}
@@ -206,16 +158,10 @@ const CustomizeToolbar: Component<CustomizeToolbarProps> = (props) => {
                   >
                     {(props) => (
                       <div
-                        class={`${
+                        class={`customize-toolbar-unused-item ${
                           props.isMouseDown() ? "selected-shadow" : ""
                         }`}
                         style={{
-                          display: "flex",
-                          "flex-direction": "column",
-                          "align-items": "center",
-                          width: "100px",
-                          padding: "10px",
-                          "border-radius": "5px",
                           "background-color": props.isMouseDown()
                             ? "var(--background)"
                             : "",
@@ -231,22 +177,10 @@ const CustomizeToolbar: Component<CustomizeToolbarProps> = (props) => {
                 </div>
               </div>
             </div>
-            <div
-              style={{
-                display: "flex",
-                "flex-direction": "column",
-                gap: "10px",
-                "align-items": "start",
-              }}
-            >
+            <div class="customize-toolbar-section">
               <div>Dropdown Menu</div>
               <div style={{ "flex-grow": "1" }}>
-                <div
-                  style={{
-                    "background-color": "var(--background)",
-                    "border-radius": "5px",
-                  }}
-                >
+                <div class="customize-toolbar-box">
                   <Sortable
                     context={CustomizeSortableContext}
                     each={toolbarOverflow()}
@@ -267,25 +201,17 @@ const CustomizeToolbar: Component<CustomizeToolbarProps> = (props) => {
                       setToolbarOverflow(tmp);
                     }}
                     fallback={
-                      <div
-                        class="center-content"
-                        style={{ width: "100px", height: "150px" }}
-                      >
+                      <div class="center-content customize-toolbar-overflow-empty">
                         empty
                       </div>
                     }
                   >
                     {(props) => (
                       <div
-                        class={`${
+                        class={`customize-toolbar-overflow-item ${
                           props.isMouseDown() ? "selected-shadow" : ""
                         }`}
                         style={{
-                          "box-sizing": "border-box",
-                          display: "flex",
-                          gap: "10px",
-                          padding: "5px",
-                          "border-radius": "5px",
                           "background-color": props.isMouseDown()
                             ? "var(--background)"
                             : "",
