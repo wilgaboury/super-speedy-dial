@@ -68,9 +68,9 @@ export const ToolbarKindsSet = new Set<string>(ToolbarKinds);
 export function toolbarKindDisplayString(kind: ToolbarKind): string {
   switch (kind) {
     case "bookmark":
-      return "Add folder";
-    case "folder":
       return "Add bookmark";
+    case "folder":
+      return "Add folder";
     default:
       return kind.charAt(0).toUpperCase() + kind.slice(1);
   }
