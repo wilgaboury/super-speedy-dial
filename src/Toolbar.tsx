@@ -457,7 +457,11 @@ export const Toolbar: Component<{ node: Bookmarks.BookmarkTreeNode }> = (
           >
             <ToolbarButtonWrapper kind={kind}>
               {(onClick) => (
-                <button class="borderless" onClick={onClick}>
+                <button
+                  class="borderless"
+                  data-tooltip={toolbarKindDisplayString(kind)}
+                  onClick={onClick}
+                >
                   <ToolbarButtonIcon kind={kind} size={settings.toolbarFont} />
                 </button>
               )}
